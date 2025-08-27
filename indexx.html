@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invitación especial</title>
+  <meta name="description" content="Invitación digital — Evento especial" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fdfaf7;
+      --card1:#fefcfb;
+      --card2:#f7ede2;
+      --card3:#eaded0;
+      --ink:#1f2937;
+      --muted:#6b7280;
+      --brand:#c084fc;
+      --brand-2:#f472b6;
+      --shadow:0 4px 14px rgba(31,41,55,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;scroll-behavior:smooth}
+    body{
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background:var(--bg);color:var(--ink);text-align:center;
+    }
+
+    /* Hero */
+    .hero{position:relative;min-height:90vh;display:grid;place-items:center;text-align:center;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;filter:brightness(.65)}
+    .hero .inner{position:relative;color:#fff;padding:40px 16px}
+    .names{font-family:"Playfair Display",serif;font-size:clamp(34px,6vw,72px);line-height:1.05;margin:0 0 8px}
+    .date{font-size:18px;letter-spacing:2px;text-transform:uppercase;opacity:.95;margin-bottom:16px}
+    .cta{display:inline-block;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:white;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;box-shadow:var(--shadow)}
+
+    /* Sections */
+    section{margin:0 auto 60px auto;max-width:100%;}
+    h2{font-family:"Playfair Display",serif;font-size:30px;margin:0 0 12px;padding:16px}
+    p{line-height:1.7;color:var(--muted);padding:0 16px}
+
+    /* Nude cards */
+    .card{box-shadow:var(--shadow);padding:22px;margin-bottom:20px;width:100%;border-radius:0}
+    .nude1{background:var(--card1)}
+    .nude2{background:var(--card2)}
+    .nude3{background:var(--card3)}
+
+    /* Countdown simplificado */
+    .countdown{font-size:26px;font-weight:600;margin-top:20px;color:var(--brand);}
+    .countdown span{display:inline-block;margin:0 8px;font-size:20px;color:var(--muted)}
+
+    /* Galería */
+    .gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+    .gallery img{width:100%;max-width:220px;height:300px;object-fit:cover;border-radius:20px;box-shadow:var(--shadow)}
+
+    /* RSVP */
+    .form{display:grid;gap:12px;padding:0 16px}
+    input,select,textarea{width:100%;padding:12px 14px;border:1px solid #e5e7eb;background:#fff;font:inherit}
+    input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+    button{cursor:pointer;border:0;padding:12px 18px;font-weight:700;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-radius:6px}
+
+    /* Footer / Audio */
+    .footer{padding:30px 16px;text-align:center;color:var(--muted)}
+    .audio{position:fixed;right:16px;bottom:16px;background:#fff;border:1px solid #eee;box-shadow:var(--shadow);display:flex;align-items:center;gap:8px;padding:8px 12px}
+    .audio button{background:#f3f4f6;color:#111;padding:8px 12px;border-radius:6px}
+  </style>
+</head>
+<body>
+
+  <header class="hero" id="inicio">
+    <div class="inner">
+      <h1 class="names">Nombre &amp; Nombre</h1>
+      <div class="date">Sábado 15 de Noviembre de 2025 — 19:00 hs</div>
+      <a class="cta" href="#rsvp">Confirmar asistencia</a>
+    </div>
+  </header>
+
+  <section id="cuenta">
+    <div class="card nude1">
+      <h2>¡Falta muy poquito!</h2>
+      <p>Contamos los días para celebrar con vos.</p>
+      <div class="countdown" data-date="2025-11-15T22:00:00Z" aria-live="polite">
+        <span id="d">--</span> días 
+        <span id="h">--</span> hs 
+        <span id="m">--</span> min 
+        <span id="s">--</span> seg
+      </div>
+    </div>
+  </section>
+
+  <section id="detalles">
+    <div class="card nude2">
+      <h2>Detalles del evento</h2>
+      <p>Ceremonia · 19:00 hs · Espacio Jardín, Av. Principal 1234</p>
+      <p>Fiesta · 20:30 hs · Salón Central, Av. Principal 1234</p>
+      <p>Código de vestimenta · Elegante sport</p>
+    </div>
+  </section>
+
+  <section id="historia">
+    <div class="card nude3">
+      <h2>Nuestra historia</h2>
+      <p>Acá podés contar, en pocas líneas, cómo se conocieron y por qué quieren compartir este gran paso con sus personas favoritas.</p>
+    </div>
+  </section>
+
+  <section id="fotos">
+    <div class="card nude1">
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=900&auto=format&fit=crop" alt="foto 1">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=900&auto=format&fit=crop" alt="foto 2">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=900&auto=format&fit=crop" alt="foto 3">
+        <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?q=80&w=900&auto=format&fit=crop" alt="foto 4">
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp">
+    <div class="card nude2">
+      <h2>RSVP</h2>
+      <p>Completá el formulario para confirmar tu asistencia.</p>
+      <form class="form" action="https://formspree.io/f/your-id" method="POST">
+        <input type="text" name="nombre" placeholder="Nombre y apellido" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <select name="asistencia" required>
+          <option value="" disabled selected>¿Vas a venir?</option>
+          <option>¡Sí! Confirmo asistencia</option>
+          <option>No puedo asistir</option>
+        </select>
+        <select name="menu" required>
+          <option value="" disabled selected>Preferencia de menú</option>
+          <option>Clásico</option>
+          <option>Vegetariano</option>
+          <option>Sin TACC</option>
+        </select>
+        <textarea name="mensaje" rows="4" placeholder="Mensaje para los anfitriones (opcional)"></textarea>
+        <button type="submit">Enviar confirmación</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="ubicacion">
+    <div class="card nude3">
+      <h2>Cómo llegar</h2>
+      <p>Salón Central — Av. Principal 1234, Ciudad</p>
+      <a href="https://maps.google.com/?q=Obelisco+Buenos+Aires" target="_blank" class="cta">Ver en Google Maps</a>
+    </div>
+  </section>
+
+  <footer class="footer">Hecho con ❤️</footer>
+
+  <div class="audio" aria-live="polite">
+    <span>🎵 Música</span>
+    <button id="toggleMusic" type="button">Reproducir</button>
+    <audio id="song" preload="none" src="https://cdn.pixabay.com/audio/2022/03/15/audio_8aab5d2c3c.mp3"></audio>
+  </div>
+
+  <script>
+    // Cuenta regresiva
+    (function(){
+      const wrap=document.querySelector('.countdown');
+      if(!wrap) return;
+      const target=new Date(wrap.getAttribute('data-date')).getTime();
+      const dEl=document.getElementById('d');
+      const hEl=document.getElementById('h');
+      const mEl=document.getElementById('m');
+      const sEl=document.getElementById('s');
+      const tick=()=>{
+        const now=Date.now();
+        let diff=Math.max(0, target - now);
+        const d=Math.floor(diff/86400000); diff-=d*86400000;
+        const h=Math.floor(diff/3600000); diff-=h*3600000;
+        const m=Math.floor(diff/60000); diff-=m*60000;
+        const s=Math.floor(diff/1000);
+        dEl.textContent=d;
+        hEl.textContent=h.toString().padStart(2,'0');
+        mEl.textContent=m.toString().padStart(2,'0');
+        sEl.textContent=s.toString().padStart(2,'0');
+      };
+      tick(); setInterval(tick,1000);
+    })();
+
+    // Audio control
+    (function(){
+      const btn=document.getElementById('toggleMusic');
+      const song=document.getElementById('song');
+      if(!btn||!song) return;
+      let playing=false;
+      btn.addEventListener('click', async ()=>{
+        try{
+          if(!playing){ await song.play(); btn.textContent='Pausar'; playing=true; }
+          else { song.pause(); btn.textContent='Reproducir'; playing=false; }
+        }catch(e){ console.log(e); }
+      });
+    })();
+  </script>
+</body>
+</html>
